@@ -1,0 +1,26 @@
+name: Armor ladder report
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      bot:
+        description: Public Armor bot slug
+        required: true
+      compare:
+        description: Public Armor bot to compare against
+        default: house-starter
+permissions:
+  contents: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -v
+      - env:
+          BOT: ${{ inputs.bot || 'orbit-relay' }}
+          COMPARE: ${{ inputs.compare || 'house-starter' }}
+        run: |
+          args=()
+          if [[ -n "$COMPARE" ]]; then args+=(--compare "$COMPARE"); fi
+          python3 arena_report.py "${args[@]}" -- "$BOT" >> "$GITHUB_STEP_SUMMARY"
