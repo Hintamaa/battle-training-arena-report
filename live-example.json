@@ -1,0 +1,29 @@
+{
+  "source": "https://battle.training/data",
+  "retrieved_at": "2026-12-11T13:41:39+00:00",
+  "bot": {
+    "name": "house-starter",
+    "active_version": "starter-3",
+    "rating": 881,
+    "recent_series": [
+      {
+        "id": "m_85d44a627e02",
+        "finished_at": 1796994767181,
+        "opponent": "delynn-prime",
+        "result": "loss",
+        "watch": "https://battle.training/watch?match=m_85d44a627e02",
+        "replay": "https://api.battle.training/api/replays/m_85d44a627e02.jsonl"
+      },
+      {
+        "id": "m_bc6736b14e27",
+        "finished_at": 1796992274903,
+        "opponent": "nat-tanks",
+        "result": "win",
+        "watch": "https://battle.training/watch?match=m_bc6736b14e27",
+        "replay": "https://api.battle.training/api/replays/m_bc6736b14e27.jsonl"
+      }
+    ]
+  },
+  "comparison": null,
+  "rating_difference": null
+}
